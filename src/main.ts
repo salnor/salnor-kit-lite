@@ -9,9 +9,10 @@ import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
+export function configureApp(app: NestExpressApplication): void {
   const config = app.get(ConfigService);
   app.useLogger(app.get(Logger));
   app.enableShutdownHooks();
@@ -48,6 +49,16 @@ async function bootstrap() {
       jsonDocumentUrl: 'docs-json',
     });
   }
-  await app.listen(config.getOrThrow<number>('PORT'));
 }
-await bootstrap();
+
+async function bootstrap() {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
+  configureApp(app);
+  await app.listen(app.get(ConfigService).getOrThrow<number>('PORT'));
+}
+
+if (
+  process.argv[1] &&
+  fileURLToPath(import.meta.url).replace(/\.js$/, '') === resolve(process.argv[1]).replace(/\.js$/, '')
+)
+  await bootstrap();

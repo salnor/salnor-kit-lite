@@ -15,8 +15,8 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('returns API information', () => {
+      expect(appController.getHello()).toBe('Salnor Kit Lite API');
     });
   });
 });

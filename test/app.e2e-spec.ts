@@ -1,9 +1,9 @@
 import { Test, type TestingModule } from '@nestjs/testing';
-import { Controller, Get, NotFoundException, type INestApplication } from '@nestjs/common';
+import { Controller, Get, NotFoundException } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
-import type { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
-import { HttpExceptionFilter } from './../src/common/filters/http-exception.filter.js';
+import { configureApp } from '../src/main.js';
 
 @Controller('boom')
 class BoomController {
@@ -14,7 +14,7 @@ class BoomController {
 }
 
 describe('Salnor Kit Lite (e2e)', () => {
-  let app: INestApplication<App>;
+  let app: NestExpressApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -22,8 +22,8 @@ describe('Salnor Kit Lite (e2e)', () => {
       controllers: [BoomController],
     }).compile();
 
-    app = moduleFixture.createNestApplication();
-    app.useGlobalFilters(new HttpExceptionFilter());
+    app = moduleFixture.createNestApplication<NestExpressApplication>({ bodyParser: false });
+    configureApp(app);
     await app.init();
   });
 
@@ -31,33 +31,42 @@ describe('Salnor Kit Lite (e2e)', () => {
     await app.close();
   });
 
-  it('GET / returns the greeting', () => {
-    return request(app.getHttpServer()).get('/').expect(200).expect('Hello World!');
+  it('GET /v1 returns API information in the response envelope', () => {
+    return request(app.getHttpServer())
+      .get('/v1')
+      .expect(200)
+      .expect((response) => expect(response.body.data).toBe('Salnor Kit Lite API'));
   });
 
-  it('GET /health is live', () => {
-    return request(app.getHttpServer()).get('/health').expect(200).expect({ status: 'ok' });
+  it('GET /v1/health is live', () => {
+    return request(app.getHttpServer())
+      .get('/v1/health')
+      .expect(200)
+      .expect((response) => expect(response.body.data).toEqual({ status: 'ok' }));
   });
 
-  it('GET /health/ready reports ok', async () => {
-    const response = await request(app.getHttpServer()).get('/health/ready').expect(200);
-    expect(response.body.status).toBe('ok');
+  it('GET /v1/health/ready reports ok', async () => {
+    const response = await request(app.getHttpServer()).get('/v1/health/ready').expect(200);
+    expect(response.body.data.status).toBe('ok');
   });
 
   it('generates a request id when none is supplied', async () => {
-    const response = await request(app.getHttpServer()).get('/');
+    const response = await request(app.getHttpServer()).get('/v1');
     expect(response.headers['x-request-id']).toMatch(/^[0-9a-f-]{36}$/);
   });
 
   it('keeps a safe incoming request id and rejects an unsafe one', async () => {
-    const safe = await request(app.getHttpServer()).get('/').set('x-request-id', 'trace_abc12345');
+    const safe = await request(app.getHttpServer()).get('/v1').set('x-request-id', 'trace_abc12345');
     expect(safe.headers['x-request-id']).toBe('trace_abc12345');
-    const unsafe = await request(app.getHttpServer()).get('/').set('x-request-id', 'bad id!');
+    const unsafe = await request(app.getHttpServer()).get('/v1').set('x-request-id', 'bad id!');
     expect(unsafe.headers['x-request-id']).not.toBe('bad id!');
   });
 
   it('returns one error shape with the request id', async () => {
-    const response = await request(app.getHttpServer()).get('/boom').set('x-request-id', 'trace_err12345').expect(404);
+    const response = await request(app.getHttpServer())
+      .get('/v1/boom')
+      .set('x-request-id', 'trace_err12345')
+      .expect(404);
     expect(response.body).toMatchObject({
       code: 'THING_NOT_FOUND',
       message: 'Thing not found',

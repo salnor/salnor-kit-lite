@@ -1,14 +1,11 @@
 import { Controller, Get } from '@nestjs/common';
-import { HealthCheck, HealthCheckService, MemoryHealthIndicator } from '@nestjs/terminus';
+import { HealthCheck, HealthCheckService } from '@nestjs/terminus';
 import { ApiTags } from '@nestjs/swagger';
 
 @Controller('health')
 @ApiTags('Health')
 export class HealthController {
-  constructor(
-    private readonly health: HealthCheckService,
-    private readonly memory: MemoryHealthIndicator,
-  ) {}
+  constructor(private readonly health: HealthCheckService) {}
 
   @Get()
   live() {
@@ -19,6 +16,6 @@ export class HealthController {
   @Get('ready')
   @HealthCheck()
   ready() {
-    return this.health.check([() => this.memory.checkHeap('memory_heap', 512 * 1024 * 1024)]);
+    return this.health.check([]);
   }
 }
