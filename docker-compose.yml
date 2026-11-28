@@ -1,0 +1,13 @@
+services:
+  api:
+    image: node:26-bookworm-slim
+    working_dir: /app
+    command: sh -c "npm install --global pnpm@12.18.0 && pnpm install --frozen-lockfile && pnpm dev"
+    ports:
+      - "3000:3000"
+    env_file: .env
+    volumes:
+      - .:/app
+      - salnor-kit-lite-node-modules:/app/node_modules
+volumes:
+  salnor-kit-lite-node-modules:
