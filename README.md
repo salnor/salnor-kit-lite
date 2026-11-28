@@ -73,7 +73,7 @@ Lite is the foundation. [**Salnor Kit**](https://salnor.dev/kit) is the full, te
 | Typed config, request IDs, one error shape | ✅ | ✅ |
 | Health checks, Pino, Helmet, rate limiting | ✅ | ✅ |
 | Docker, CI, Vitest, oxlint | ✅ | ✅ |
-| PostgreSQL + Prisma 7 behind repositories (Prisma 8 ready) | — | ✅ |
+| PostgreSQL + Prisma 7 behind repositories (documented Prisma 8 path) | — | ✅ |
 | Auth: register, login, refresh-token rotation with reuse detection | — | ✅ |
 | Email verification, password reset, account lockout | — | ✅ |
 | Sessions, "log out everywhere", audit log | — | ✅ |
