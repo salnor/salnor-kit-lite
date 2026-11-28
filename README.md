@@ -21,6 +21,16 @@ Most NestJS starters stop at "hello world". Salnor Kit Lite gives you the boring
 
 ## Quick start
 
+Create a new API without Git:
+
+```bash
+npx create-salnor-app my-api
+```
+
+Then run `cd my-api && pnpm install && pnpm dev`.
+
+Or clone the template directly:
+
 ```bash
 git clone https://github.com/salnor/salnor-kit-lite.git my-api
 cd my-api
