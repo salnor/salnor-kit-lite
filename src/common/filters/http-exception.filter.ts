@@ -20,12 +20,11 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const isHttpException = exception instanceof HttpException;
     const status = isHttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
     const exceptionResponse = isHttpException ? exception.getResponse() : undefined;
-    const body = typeof exceptionResponse === 'object' && exceptionResponse !== null
-      ? exceptionResponse as ErrorBody
-      : {};
+    const body =
+      typeof exceptionResponse === 'object' && exceptionResponse !== null ? (exceptionResponse as ErrorBody) : {};
     const message = Array.isArray(body.message)
       ? body.message.join(', ')
-      : body.message ?? (isHttpException ? exception.message : 'Internal server error');
+      : (body.message ?? (isHttpException ? exception.message : 'Internal server error'));
     if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
       this.logger?.error({ err: exception, requestId: request.requestId }, 'Unhandled exception');
     }

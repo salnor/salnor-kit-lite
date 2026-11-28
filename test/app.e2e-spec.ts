@@ -58,6 +58,10 @@ describe('Salnor Kit Lite (e2e)', () => {
 
   it('returns one error shape with the request id', async () => {
     const response = await request(app.getHttpServer()).get('/boom').set('x-request-id', 'trace_err12345').expect(404);
-    expect(response.body).toMatchObject({ code: 'THING_NOT_FOUND', message: 'Thing not found', requestId: 'trace_err12345' });
+    expect(response.body).toMatchObject({
+      code: 'THING_NOT_FOUND',
+      message: 'Thing not found',
+      requestId: 'trace_err12345',
+    });
   });
 });

@@ -19,8 +19,6 @@ export class HealthController {
   @Get('ready')
   @HealthCheck()
   ready() {
-    return this.health.check([
-      () => this.memory.checkHeap('memory_heap', 512 * 1024 * 1024),
-    ]);
+    return this.health.check([() => this.memory.checkHeap('memory_heap', 512 * 1024 * 1024)]);
   }
 }

@@ -16,11 +16,22 @@ async function bootstrap() {
   app.useLogger(app.get(Logger));
   app.enableShutdownHooks();
   const trustProxy = config.getOrThrow<string>('TRUST_PROXY');
-  app.set('trust proxy', trustProxy === 'false' ? false : /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy.split(',').map((entry) => entry.trim()));
+  app.set(
+    'trust proxy',
+    trustProxy === 'false'
+      ? false
+      : /^\d+$/.test(trustProxy)
+        ? Number(trustProxy)
+        : trustProxy.split(',').map((entry) => entry.trim()),
+  );
   app.enableVersioning({ defaultVersion: config.getOrThrow<string>('API_PREFIX').slice(1), type: VersioningType.URI });
   app.enableCors({
     credentials: true,
-    origin: config.getOrThrow<string>('CORS_ORIGINS').split(',').map((origin) => origin.trim()).filter(Boolean),
+    origin: config
+      .getOrThrow<string>('CORS_ORIGINS')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
   });
   app.use(helmet());
   app.use(json({ limit: config.getOrThrow<string>('HTTP_BODY_LIMIT') }));

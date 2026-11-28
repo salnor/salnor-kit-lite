@@ -21,10 +21,12 @@ import { HealthModule } from './modules/health/health.module.js';
     ThrottlerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        throttlers: [{
-          limit: config.getOrThrow<number>('THROTTLE_GLOBAL_LIMIT'),
-          ttl: config.getOrThrow<number>('THROTTLE_GLOBAL_TTL_MS'),
-        }],
+        throttlers: [
+          {
+            limit: config.getOrThrow<number>('THROTTLE_GLOBAL_LIMIT'),
+            ttl: config.getOrThrow<number>('THROTTLE_GLOBAL_TTL_MS'),
+          },
+        ],
       }),
     }),
     LoggerModule.forRoot({

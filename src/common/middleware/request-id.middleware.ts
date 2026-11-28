@@ -8,9 +8,7 @@ const requestIdPattern = /^[a-zA-Z0-9_-]{8,128}$/;
 export class RequestIdMiddleware implements NestMiddleware {
   use(request: Request, response: Response, next: NextFunction): void {
     const suppliedRequestId = request.header('x-request-id');
-    const requestId = suppliedRequestId && requestIdPattern.test(suppliedRequestId)
-      ? suppliedRequestId
-      : randomUUID();
+    const requestId = suppliedRequestId && requestIdPattern.test(suppliedRequestId) ? suppliedRequestId : randomUUID();
 
     request.requestId = requestId;
     response.setHeader('x-request-id', requestId);
