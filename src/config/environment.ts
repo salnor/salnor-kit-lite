@@ -4,8 +4,11 @@ import { productConfig } from './product.config.js';
 
 const portSchema = z.coerce.number().int().min(1).max(65_535);
 const trustProxySchema = z.string().default('false').refine(
-  (value) => value !== 'true' && (value === 'false' || /^\d+$/.test(value) || value.split(',').every((entry) => entry.trim().length > 0)),
-  'TRUST_PROXY must be false, a hop count, or a comma-separated trusted proxy list; true is unsafe',
+  (value) => value === 'false' || (/^\d+$/.test(value) ? Number(value) <= 5 : value.split(',').every((entry) => {
+    const proxy = entry.trim().toLowerCase();
+    return proxy.length > 0 && !['true', '0.0.0.0', '::'].includes(proxy) && !/\/0+$/.test(proxy);
+  })),
+  'TRUST_PROXY must be false, at most 5 hops, or an explicit restricted proxy list',
 );
 
 export const environmentSchema = z.object({
