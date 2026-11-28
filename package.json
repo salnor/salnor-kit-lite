@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A clean, modern NestJS 12 starter on Node.js 26 and TypeScript 7: typed config, request IDs, one error shape, health checks, Pino, Docker and CI. Free and MIT-licensed.",
   "author": "Salnor Tech",
-  "private": false,
+  "private": true,
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
