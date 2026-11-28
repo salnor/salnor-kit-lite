@@ -81,6 +81,15 @@ Lite is the foundation. [**Salnor Kit**](https://salnor.dev/kit) is the full, te
 | E2E auth tests against a real PostgreSQL | — | ✅ |
 | Production compose, security checklist, deployment docs | — | ✅ |
 
+| Security | Lite | Salnor Kit |
+| --- | :---: | :---: |
+| Explicit trusted-proxy configuration | ✅ | ✅ |
+| Auth rate limits and account lockout | — | ✅ |
+| Argon2id password hashing | — | ✅ |
+| Race-safe refresh rotation and reuse detection | — | ✅ |
+| Placeholder secret rejection | — | ✅ |
+| Auth and user-administration audit events | — | ✅ |
+
 ## Contributing
 
 Issues and pull requests are welcome. Please run `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e` before opening a PR.
