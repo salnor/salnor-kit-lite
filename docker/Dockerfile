@@ -1,6 +1,6 @@
-FROM node:26-bookworm-slim AS base
+FROM node:26-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS base
 WORKDIR /app
-RUN npm install --global pnpm@12.18.0
+RUN npm install --global corepack@0.36.0 && corepack enable
 
 FROM base AS dependencies
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./

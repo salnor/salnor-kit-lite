@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { VersioningType } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
@@ -10,10 +11,12 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { bodyParser: false });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
   const config = app.get(ConfigService);
   app.useLogger(app.get(Logger));
   app.enableShutdownHooks();
+  const trustProxy = config.getOrThrow<string>('TRUST_PROXY');
+  app.set('trust proxy', trustProxy === 'false' ? false : /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy.split(',').map((entry) => entry.trim()));
   app.enableVersioning({ defaultVersion: '1', type: VersioningType.URI });
   app.enableCors({
     credentials: true,
@@ -22,7 +25,7 @@ async function bootstrap() {
   app.use(helmet());
   app.use(json({ limit: config.getOrThrow<string>('HTTP_BODY_LIMIT') }));
   app.use(urlencoded({ extended: true, limit: config.getOrThrow<string>('HTTP_BODY_LIMIT') }));
-  app.useGlobalFilters(new HttpExceptionFilter());
+  app.useGlobalFilters(new HttpExceptionFilter(app.get(Logger)));
   app.useGlobalInterceptors(new ResponseInterceptor());
   if (config.getOrThrow<boolean>('DOCS_ENABLED')) {
     const documentConfig = new DocumentBuilder()
