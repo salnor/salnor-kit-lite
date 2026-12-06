@@ -11,3 +11,6 @@ allowBuilds:
   '@prisma/engines': false
   prisma: false
   esbuild: true
+
+overrides:
+  'minimatch@11': '^11.0.10'
