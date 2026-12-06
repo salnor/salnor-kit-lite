@@ -92,6 +92,8 @@ Lite is the foundation. [**Salnor Kit**](https://salnor.dev/kit) is the full, te
 
 ## Contributing
 
+If this starter helped, consider starring the [repository](https://github.com/salnor/salnor-kit-lite).
+
 Issues and pull requests are welcome. Please run `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e` before opening a PR.
 
 ## License
