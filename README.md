@@ -90,6 +90,13 @@ Lite is the foundation. [**Salnor Kit**](https://salnor.dev/kit) is the full, te
 | Placeholder secret rejection | — | ✅ |
 | Auth and user-administration audit events | — | ✅ |
 
+## More from Salnor
+
+- [Salnor Kit](https://salnor.dev/kit/) — a NestJS API starter.
+- [create-salnor-app](https://github.com/salnor/create-salnor-app) — a CLI for starting a Salnor project.
+- [Salnor Notes](https://salnor.dev/ar/blog/) — technical writing in Arabic.
+- Salnor Fill — a Chrome extension for repetitive forms, coming soon.
+
 ## Contributing
 
 If this starter helped, consider starring the [repository](https://github.com/salnor/salnor-kit-lite).
